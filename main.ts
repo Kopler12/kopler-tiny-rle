@@ -1,1 +1,2 @@
 i=require('fs').readdirSync('/input')[0];require('fs').writeFileSync('/output/'+i.slice(0,-2)+'out',(require('fs').readFileSync('/input/'+i)+'').replace(/.*\n/,'').replace(/(.)\1*/g,m=>m.length+m[0]))
+//~
