@@ -1,2 +1,2 @@
-i=require('fs').readdirSync('/input')[0];require('fs').writeFileSync('/output/'+i.slice(0,-2)+'out',(require('fs').readFileSync('/input/'+i)+'').replace(/.*\n/,'').replace(/(.)\1*/g,m=>m.length+m[0]))
-//~
+// satu sapuan, tiap run jadi hitungan+huruf
+const f=require('fs'),n=f.readdirSync('/input')[0];f.mkdirSync('/output',{recursive:!0});f.writeFileSync('/output/'+n.replace(/in$/,'out'),f.readFileSync('/input/'+n,'utf8').match(/[A-Z]+/g).map(s=>s.replace(/(.)\1*/g,m=>m.length+m[0])).join('\n')+'\n')
